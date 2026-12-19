@@ -574,21 +574,24 @@ describe("getBatchPrices", () => {
 });
 
 describe("fetchPriceHistory", () => {
-  test("requests the given interval and unwraps the history array", async () => {
+  test("requests the given interval and maps the data array to points", async () => {
     const token = uniqueId();
-    const calls = mockApi(() => fixture("clob-prices-history"));
+    const calls = mockApi(() => fixture("data-prices-history"));
 
     const points = await fetchPriceHistory(token, "1w", 60);
 
-    const params = only(calls).url.searchParams;
-    expect(params.get("market")).toBe(token);
-    expect(params.get("interval")).toBe("1w");
-    expect(params.get("fidelity")).toBe("60");
+    const { url } = only(calls);
+    expect(url.origin + url.pathname).toBe(
+      "https://data-api.polymarket.com/v2/prices-history",
+    );
+    expect(url.searchParams.get("token_id")).toBe(token);
+    expect(url.searchParams.get("interval")).toBe("1w");
+    expect(url.searchParams.get("bucket_seconds")).toBe("3600");
     expect(points).toHaveLength(50);
-    expect(at(points, 0)).toEqual({ t: 1788112820, p: 0.0025 });
+    expect(at(points, 0)).toEqual({ t: 1797055200, p: 0.48 });
   });
 
-  test("returns an empty series when the CLOB has no history", async () => {
+  test("returns an empty series when there is no history", async () => {
     mockApi(() => ({}));
 
     expect(await fetchPriceHistory(uniqueId())).toEqual([]);
@@ -596,7 +599,7 @@ describe("fetchPriceHistory", () => {
 
   test("caches per token, interval and fidelity", async () => {
     const token = uniqueId();
-    const calls = mockApi(() => fixture("clob-prices-history"));
+    const calls = mockApi(() => fixture("data-prices-history"));
 
     await fetchPriceHistory(token, "1w", 60);
     await fetchPriceHistory(token, "1w", 60);

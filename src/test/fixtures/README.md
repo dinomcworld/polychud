@@ -19,7 +19,6 @@ names, string-encoded numbers and JSON-in-string arrays are exactly what
 | `event-with-placeholders.json`       | `GET /events?slug=which-party-will-win-the-house-in-2026` — 2 traded markets plus 7 untraded neg-risk placeholder slots          |
 | `clob-prices.json`                   | `POST /prices` for both tokens of market 2252242                                                                                 |
 | `clob-midpoint.json`                 | `GET /midpoint?token_id=97186…`                                                                                                  |
-| `clob-prices-history.json`           | `GET /prices-history?market=97186…&interval=1w` (first 50 points)                                                                |
 
 Captured on 2026-11-09 for the short-window gate:
 
@@ -37,3 +36,9 @@ field edited to reproduce a condition not present in the live snapshot:
 - `market-unencoded-image.json` — `market-by-id.json` with the raw-space S3
   image URL Polymarket has served for repetitive sports markets, plus a
   non-URL `icon`.
+
+Captured on 2026-12-19 after CLOB `/prices-history` was retired (410):
+
+| File                       | Endpoint                                                                                                             |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `data-prices-history.json` | `data-api.polymarket.com` `GET /v2/prices-history?token_id=79661…&interval=1w&bucket_seconds=3600` (first 50 points) |
