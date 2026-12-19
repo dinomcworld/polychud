@@ -341,7 +341,7 @@ const CHART_TIMEFRAMES: Array<{
   pillLabel: string;
   /** Bucket size in minutes. */
   fidelity: number;
-  /** The finest fidelity the CLOB accepts for this interval. */
+  /** The finest fidelity we request for this interval. */
   minFidelity: number;
   footer: string;
 }> = [

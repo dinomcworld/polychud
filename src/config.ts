@@ -13,6 +13,7 @@ const envSchema = z.object({
   // Polymarket
   POLYMARKET_GAMMA_URL: z.url().default("https://gamma-api.polymarket.com"),
   POLYMARKET_CLOB_URL: z.url().default("https://clob.polymarket.com"),
+  POLYMARKET_DATA_URL: z.url().default("https://data-api.polymarket.com"),
 
   // Polling
   POLL_CYCLE_MS: z.coerce.number().int().positive().default(3_600_000), // 60min

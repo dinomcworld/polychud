@@ -26,12 +26,7 @@ export const LEADERBOARD_PAGE_SIZE = 10;
 const ACTIVE_WINDOW_MS = 14 * 24 * 60 * 60 * 1000;
 
 export type LeaderboardSort =
-  | "net"
-  | "portfolio"
-  | "points"
-  | "skill"
-  | "average"
-  | "winrate";
+  "net" | "portfolio" | "points" | "skill" | "average" | "winrate";
 
 export const leaderboardCommand: Command = {
   data: new SlashCommandBuilder()

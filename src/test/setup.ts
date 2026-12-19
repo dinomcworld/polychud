@@ -11,6 +11,7 @@ process.env.LOG_LEVEL ??= "warn";
 // service tests assert on.
 process.env.POLYMARKET_GAMMA_URL = "https://gamma-api.polymarket.com";
 process.env.POLYMARKET_CLOB_URL = "https://clob.polymarket.com";
+process.env.POLYMARKET_DATA_URL = "https://data-api.polymarket.com";
 process.env.ON_DEMAND_CACHE_TTL_MS = "60000";
 process.env.MAX_BET_SPREAD = "0.08";
 process.env.MIN_MARKET_LIQUIDITY = "500";

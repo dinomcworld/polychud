@@ -700,13 +700,16 @@ export async function fetchPriceHistory(
   const cached = historyCache.get(key);
   if (cached) return cached;
 
+  // CLOB /prices-history was retired (410) in favour of the data API's v2.
   const url =
-    `${config.POLYMARKET_CLOB_URL}/prices-history` +
-    `?market=${encodeURIComponent(clobTokenId)}` +
-    `&interval=${interval}&fidelity=${fidelity}`;
+    `${config.POLYMARKET_DATA_URL}/v2/prices-history` +
+    `?token_id=${encodeURIComponent(clobTokenId)}` +
+    `&interval=${interval}&bucket_seconds=${fidelity * 60}`;
   const response = await fetchWithRetry(url);
-  const data = (await response.json()) as { history?: PricePoint[] };
-  const points = data.history ?? [];
+  const data = (await response.json()) as {
+    data?: Array<{ timestamp: number; price: number }>;
+  };
+  const points = (data.data ?? []).map((d) => ({ t: d.timestamp, p: d.price }));
   historyCache.set(key, points, HISTORY_CACHE_TTL);
   return points;
 }
