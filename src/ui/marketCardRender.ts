@@ -17,9 +17,7 @@ import {
 } from "./marketCard.js";
 
 type RenderableInteraction =
-  | ChatInputCommandInteraction
-  | ButtonInteraction
-  | StringSelectMenuInteraction;
+  ChatInputCommandInteraction | ButtonInteraction | StringSelectMenuInteraction;
 
 export interface RenderMarketCardOptions {
   eventSlug?: string | null;

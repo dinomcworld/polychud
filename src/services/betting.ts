@@ -9,8 +9,7 @@ import { ensureGuildSettings, ensureUser } from "./users.js";
 // ─── Pricing ─────────────────────────────────────────────────────────────────
 
 export type PriceQuote =
-  | { ok: true; price: number }
-  | { ok: false; error: string };
+  { ok: true; price: number } | { ok: false; error: string };
 
 /**
  * What it costs to open a position in `tokenId` — the best ask, i.e. the price
